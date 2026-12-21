@@ -17,14 +17,14 @@ const pagePaths = {
 };
 
 const pathPages = Object.fromEntries(
-  Object.entries(pagePaths).map(([page, path]) => [path, page])
+  Object.entries(pagePaths).map(([page, path]) => [path, page]),
 );
 
-function DashboardLayout({children}){
-     const navigate = useNavigate();
-     const location = useLocation();
+function DashboardLayout({ children }) {
+  const navigate = useNavigate();
+  const location = useLocation();
 
-    const activePage =
+  const activePage =
     pathPages[location.pathname] ||
     (location.pathname.startsWith("/users/") ? "All Users" : "Dashboard");
 
@@ -35,8 +35,8 @@ function DashboardLayout({children}){
       navigate(path);
     }
   };
-    return(
-     <div className="min-h-screen bg-slate-50">
+  return (
+    <div className="min-h-screen bg-slate-50">
       <Sidebar
         activePage={activePage}
         setActivePage={handlePageChange}
@@ -47,8 +47,8 @@ function DashboardLayout({children}){
       <main className="min-h-screen lg:ml-64 p-5 md:p-8">
         <Outlet />
       </main>
-    </div>   
-    )
+    </div>
+  );
 }
 
-export default DashboardLayout
+export default DashboardLayout;

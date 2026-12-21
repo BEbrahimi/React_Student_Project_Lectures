@@ -1,32 +1,53 @@
-import { useState } from "react"
-import Header from "./Header.jsx" 
-import Sidebar from "./Sidebar.jsx"
+import { useLocation, useNavigate, Outlet } from "react-router-dom";
+import Sidebar from "./Sidebar";
 
+const pagePaths = {
+  Dashboard: "/dashboard",
+  Student: "/students",
+  Teachers: "/teachers",
+  Courses: "/courses",
+  "All Users": "/users",
+  "Block Users": "/users/blocked",
+  Enrollments: "/enrollments",
+  Payments: "/payments",
+  Exams: "/exams",
+  Attendance: "/attendance",
+  Reports: "/reports",
+  Settings: "/settings",
+};
+
+const pathPages = Object.fromEntries(
+  Object.entries(pagePaths).map(([page, path]) => [path, page])
+);
 
 function DashboardLayout({children}){
-    const [activePage, setActivePage] = useState("Dashboard");
+     const navigate = useNavigate();
+     const location = useLocation();
 
-    const [sidebarOpen, setSidebarOpen] = useState(false);
+    const activePage =
+    pathPages[location.pathname] ||
+    (location.pathname.startsWith("/users/") ? "All Users" : "Dashboard");
 
+  const handlePageChange = (page) => {
+    const path = pagePaths[page];
+
+    if (path) {
+      navigate(path);
+    }
+  };
     return(
-        <div  className="min-h-screen bg-slate-50">
-        <Sidebar 
-      activePage={activePage}
-      setActivePage={setActivePage}
-      isOpen={sidebarOpen}
-      onClose={()=> setSidebarOpen(false)}
+     <div className="min-h-screen bg-slate-50">
+      <Sidebar
+        activePage={activePage}
+        setActivePage={handlePageChange}
+        isOpen={true}
+        onClose={() => {}}
       />
 
-      <div className="lg:ml-64 min-h-screen flex flex-col">
-            <Header
-        activePage={activePage}
-        onMenuClick={()=>setSidebarOpen(true)}
-      />
-      <main className="flex-1 p-4 md:p-8">
-        {children}
+      <main className="min-h-screen lg:ml-64 p-5 md:p-8">
+        <Outlet />
       </main>
-      </div>
-    </div>
+    </div>   
     )
 }
 

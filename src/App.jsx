@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import DashboardLayout from "./components/layout/DashboardLayout";
 
 import Students from "./pages/Students/Students";
+import Teachers from "./pages/Teachers/Teachers";
 import Dashboard from "./pages/Dashboard";
 
 function PlaceholderPage({ title }) {
@@ -25,7 +26,7 @@ function App() {
 
         <Route
           path="teachers"
-          element={<PlaceholderPage title="Teachers Management" />}
+          element={<Teachers />}
         />
 
         <Route

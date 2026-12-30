@@ -25,8 +25,10 @@ function DashboardLayout({ children }) {
   const location = useLocation();
 
   const activePage =
-    pathPages[location.pathname] ||
-    (location.pathname.startsWith("/users/") ? "All Users" : "Dashboard");
+  pathPages[location.pathname] ||
+  (location.pathname.startsWith("/courses/") ? "Courses" :
+  location.pathname.startsWith("/users/") ? "All Users" :
+  "Dashboard");
 
   const handlePageChange = (page) => {
     const path = pagePaths[page];
